@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Data - PVIH{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/upload-style.css') }}">
+{% endblock %}
+
+{% block content %}
+<!-- Upload Hero Section -->
+<section class="upload-hero">
+    <div class="hero-content">
+        <h1>Upload & Process Data</h1>
+        <p>Securely upload your CSV files for preprocessing and direct integration into our analytics engine.</p>
+    </div>
+</section>
+
+<!-- Main Upload Area -->
+<div class="page-container" style="margin-top: -4rem; position: relative; z-index: 20;">
+    <div class="upload-wrapper">
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="flash-container">
+            {% for category, message in messages %}
+            <div class="flash-message {{ 'success' if category == 'file_upload' else 'danger' }}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        <form method="post" enctype="multipart/form-data" class="upload-form">
+            <div class="upload-card">
+                <div class="upload-header">
+                    <div class="upload-icon">
+                        <i class="fas fa-file-csv"></i>
+                    </div>
+                    <div class="upload-header-text">
+                        <h3>CSV Data Upload</h3>
+                        <p>Select a file to begin analysis.</p>
+                    </div>
+                </div>
+
+                <div class="upload-content">
+                    <div class="file-input-wrapper">
+                        <input type="file" name="file" id="file" class="file-input" accept=".csv" required>
+                        <label for="file" class="file-input-label">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <span id="file-name">Choose a CSV file...</span>
+                        </label>
+                    </div>
+                    <div class="file-requirements">
+                        <p><strong>Supported Format:</strong> .csv</p>
+                        <p><strong>Max Size:</strong> 100MB</p>
+                    </div>
+                </div>
+
+                <div class="upload-action">
+                    <button type="submit" class="upload-btn primary">
+                        <span>Upload & Process</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const fileInput = document.getElementById('file');
+        const fileNameSpan = document.getElementById('file-name');
+
+        if (fileInput) {
+            fileInput.addEventListener('change', () => {
+                if (fileInput.files.length > 0) {
+                    fileNameSpan.textContent = fileInput.files[0].name;
+                } else {
+                    fileNameSpan.textContent = 'Choose a CSV file...';
+                }
+            });
+        }
+    });
+</script>
+{% endblock %}
