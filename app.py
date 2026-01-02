@@ -228,7 +228,7 @@ def api_risk_data():
 
 from groq import Groq
 
-groq_client = Groq()
+groq_client = Groq(api_key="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")
 # Initialize Groq client (requires GROQ_API_KEY in environment variables)
 
 @app.route("/api/chat", methods=["POST"])
